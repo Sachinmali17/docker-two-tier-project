@@ -5,6 +5,10 @@
 Deployed a two-tier Flask and MySQL application
 using Docker and Docker Compose on Red Hat Linux.
 
+## Application Screenshot
+
+![Docker Application](website.png.png)
+
 ## Technologies Used
 
 - Red Hat Enterprise Linux 9.4
