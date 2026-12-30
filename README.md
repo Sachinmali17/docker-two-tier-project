@@ -58,7 +58,6 @@ Browser → Flask Container → MySQL Container → Docker Volume
 Original application and Docker configuration
 by Train With Shubham.
 
-https://github.com/LondheShubham153/two-tier-flask-app
 
 ## Deployment and Documentation
 
