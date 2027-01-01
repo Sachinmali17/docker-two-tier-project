@@ -1,0 +1,43 @@
+services:
+  database:
+    image: mysql:8.4
+    container_name: sachin-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: devopsdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    image: sachin-flask-app:v1
+    container_name: sachin-flask
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      MYSQL_HOST: database
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DB: devopsdb
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - app-network
+
+volumes:
+  db-data:
+
+networks:
+  app-network:
+    driver: bridge
